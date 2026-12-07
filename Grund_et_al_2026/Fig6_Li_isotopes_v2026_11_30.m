@@ -11,7 +11,7 @@ leg_name = {};
 w_fact = [1,0,0]; % weighting factors for best fit (first is amphibole modes, second is Li concentration, third is Li-isotope composition
 for i_run = 1:7
     if i_run == 1
-        load('run_2026_11_30_nx200_nt1e5_Pe1_4_n2_eps1e_6');        
+        load('run_261207_Pe1_n2_nx200_nt2800');
         ax1 = nexttile;
         plot(sample,Amp,'hexagram','MarkerSize',15,'MarkerFaceColor','k','MarkerEdgeColor','k'),hold on
         ax2 = nexttile;
