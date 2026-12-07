@@ -4,7 +4,7 @@
 # Amphibolitization-duration-project
 MATLAB codes to estimate duration of amphibolitization of gabbro decribed by Grund et al. (in prep.).
 Figures 4, 5, 6 and 7 can be generated with the corresponding .m files. A number of .mat files are found that holds the temporal evolution of a run. It can be displayed with the viz_code.
-The main codes to produce the model are the make_bulk_composition.m, tl_minimizer, postprocess and transport codes. The first three codes generate the lookup table data used in the transport code. These files should be run in a folder inside the Thermolab main folder that is described in Vrijmoed & Podldachikov (2022).
+The main codes to produce the model are the make_bulk_composition.m, tl_minimizer, postprocess and transport codes. The first three codes generate the lookup table data used in the transport code. These files should be run in a folder inside the Thermolab main folder that is described in Vrijmoed & Podldachikov (2022) [https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021GC010303].
 
 ## Example of best fit:
 
