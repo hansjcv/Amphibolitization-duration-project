@@ -6,7 +6,7 @@ t        = 9*3600*24;
 leg_name = {};
 for i_run = 1:11
     if i_run == 1
-        load('run_2026_11_30_nx200_nt1e5_Pe1_4_n2_eps1e_6');
+        load('run_261207_Pe1_n2_nx200_nt2800');
     elseif i_run == 2
         load('run_2026_12_04_nx200_nt1e5_Pe2_n2_eps1e_6');
     elseif i_run == 3

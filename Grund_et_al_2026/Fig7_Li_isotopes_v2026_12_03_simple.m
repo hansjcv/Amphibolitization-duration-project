@@ -7,7 +7,7 @@ Pfluid = linspace(0.001,10,200)*1e6;
 leg_name = {};
 for i_run = 1:3
     if i_run == 1
-        load('run_2026_11_30_nx200_nt1e5_Pe1_4_n2_eps1e_6');
+        load('run_261207_Pe1_n2_nx200_nt2800');
     elseif i_run == 2
         load('run_2026_12_02_nx200_nt1e5_Pe10_n2_eps1e_6_b_001_x_scr_88_200');
     elseif i_run == 3
