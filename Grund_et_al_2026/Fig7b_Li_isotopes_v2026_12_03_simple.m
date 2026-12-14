@@ -1,8 +1,8 @@
 clear,fig1 = figure(1);clf
 muf      = 1e-4;
 DLi      = 2.68e-8;
-Pfluid   = [1e4,1e5,1e6];
-t        = 9*3600*24;
+Pfluid   = [1e4,1e5,1e6,1e7];
+t        = 21*3600*24;
 leg_name = {};
 for i_run = 1:11
     if i_run == 1
@@ -44,6 +44,8 @@ for i_P = 1:numel(Pfluid)
         semilogy(Lc,k0*phi(1)^n,'o','MarkerSize',4,'MarkerFaceColor',[127 0 1]/255,'Color',[127 0 1]/255);hold on
     elseif i_P == 3
         semilogy(Lc,k0*phi(1)^n,'o','MarkerSize',4,'MarkerFaceColor',[1  0  127 ]/255,'Color',[1  0  127 ]/255);hold on
+    elseif i_P == 4
+        semilogy(Lc,k0*phi(1)^n,'o','MarkerSize',4,'MarkerFaceColor',[0  0  0 ]/255,'Color',[0  0  0 ]/255);hold on
     end
     leg_name = [leg_name,['\Delta P_f = ' num2str(Pfluid(i_P)/1e6) ' MPa']];
 end
@@ -63,7 +65,7 @@ set(fig1, 'PaperUnits', 'centimeters');
 set(fig1, 'PaperSize', [21, 29.7]);
 % Place figure centered with custom size
 Fig2Width    = 10; % cm
-Fig2Height   = 6; % cm
+Fig2Height   = 8; % cm
 leftMargin   = (21 - Fig2Width) / 2;
 bottomMargin = (29.7 - Fig2Height) / 2;
 set(fig1, 'PaperPosition', [leftMargin, bottomMargin, Fig2Width, Fig2Height]);
