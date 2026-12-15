@@ -1,7 +1,11 @@
 clear,fig1 = figure(1);clf
 muf      = 1e-4;
 DLi      = 2.68e-8;
+<<<<<<< Updated upstream
 Pfluid   = [1e4,1e5,1e6,1e7];
+=======
+Pfluid   = [1e4,1e5,1e6];
+>>>>>>> Stashed changes
 t        = 21*3600*24;
 leg_name = {};
 for i_run = 1:11
