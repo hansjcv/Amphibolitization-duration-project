@@ -1,11 +1,7 @@
 clear,fig1 = figure(1);clf
 muf      = 1e-4;
 DLi      = 2.68e-8;
-<<<<<<< Updated upstream
 Pfluid   = [1e4,1e5,1e6,1e7];
-=======
-Pfluid   = [1e4,1e5,1e6];
->>>>>>> Stashed changes
 t        = 21*3600*24;
 leg_name = {};
 for i_run = 1:11
@@ -40,20 +36,22 @@ for i_run = 1:11
     Pe_all(i_run)    = Pe;
 end
 Lc = sqrt(t_c*DLi);
+Lc_data = [0.1,0.15,0.2,0.25,0.32,0.35,0.4,0.45];
 for i_P = 1:numel(Pfluid)
     k0 = Pe_all*muf*DLi./Pfluid(i_P);
+    k0_interp = interp1(Lc,k0,Lc_data);
     if i_P == 1
-        semilogy(Lc,k0*phi(1)^n,'o','MarkerSize',4,'MarkerFaceColor',[0 127 1]/255,'Color',[0 127 1]/255);hold on
+        semilogy(Lc_data,k0_interp*phi(1)^n,'o-','MarkerSize',4,'MarkerFaceColor',[0 127 1]/255,'Color',[0 127 1]/255);hold on
     elseif i_P == 2
-        semilogy(Lc,k0*phi(1)^n,'o','MarkerSize',4,'MarkerFaceColor',[127 0 1]/255,'Color',[127 0 1]/255);hold on
+        semilogy(Lc_data,k0_interp*phi(1)^n,'o-','MarkerSize',4,'MarkerFaceColor',[127 0 1]/255,'Color',[127 0 1]/255);hold on
     elseif i_P == 3
-        semilogy(Lc,k0*phi(1)^n,'o','MarkerSize',4,'MarkerFaceColor',[1  0  127 ]/255,'Color',[1  0  127 ]/255);hold on
+        semilogy(Lc_data,k0_interp*phi(1)^n,'o-','MarkerSize',4,'MarkerFaceColor',[1  0  127 ]/255,'Color',[1  0  127 ]/255);hold on
     elseif i_P == 4
-        semilogy(Lc,k0*phi(1)^n,'o','MarkerSize',4,'MarkerFaceColor',[0  0  0 ]/255,'Color',[0  0  0 ]/255);hold on
+        semilogy(Lc_data,k0_interp*phi(1)^n,'o-','MarkerSize',4,'MarkerFaceColor',[0  0  0 ]/255,'Color',[0  0  0 ]/255);hold on
     end
     leg_name = [leg_name,['\Delta P_f = ' num2str(Pfluid(i_P)/1e6) ' MPa']];
 end
-legend(leg_name,'Location','southeast','FontSize',8)
+legend(leg_name,'Location','southeast','FontSize',6)
 xlabel('Reaction zone width (m)'),ylabel('permeability (m^2)')
 set(gca,'Xlim',[0 0.5])
 grid minor
